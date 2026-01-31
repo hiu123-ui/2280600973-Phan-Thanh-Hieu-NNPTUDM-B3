@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sản Phẩm Nâng Cao</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-chart-line"></i> Dashboard Quản Lý Sản Phẩm</h1>
+            <p class="subtitle">Quản lý và theo dõi tất cả sản phẩm từ API</p>
+        </header>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Tổng Sản Phẩm</h3>
+                    <p id="total-products">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Giá Trung Bình</h3>
+                    <p id="avg-price">$0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Giá Cao Nhất</h3>
+                    <p id="max-price">$0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Giá Thấp Nhất</h3>
+                    <p id="min-price">$0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="left-controls">
+                <button id="load-products" class="btn btn-primary">
+                    <i class="fas fa-sync-alt"></i> Tải Sản Phẩm
+                </button>
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Tìm kiếm theo tên sản phẩm...">
+                </div>
+            </div>
+            
+            <div class="right-controls">
+                <div class="items-per-page">
+                    <label for="items-per-page-select">Hiển thị:</label>
+                    <select id="items-per-page-select" class="select-control">
+                        <option value="5">5 sản phẩm</option>
+                        <option value="10" selected>10 sản phẩm</option>
+                        <option value="20">20 sản phẩm</option>
+                        <option value="50">50 sản phẩm</option>
+                        <option value="100">100 sản phẩm</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="products-table">
+                <thead>
+                    <tr>
+                        <th>ID 
+                            <button class="sort-btn" data-column="id" data-order="asc">
+                                <i class="fas fa-sort"></i>
+                            </button>
+                        </th>
+                        <th>Hình Ảnh</th>
+                        <th>Tên Sản Phẩm
+                            <button class="sort-btn" data-column="title" data-order="asc">
+                                <i class="fas fa-sort"></i>
+                            </button>
+                        </th>
+                        <th>Giá
+                            <button class="sort-btn" data-column="price" data-order="asc">
+                                <i class="fas fa-sort"></i>
+                            </button>
+                        </th>
+                        <th>Danh Mục</th>
+                        <th>Mô Tả</th>
+                        <th>Ngày Tạo
+                            <button class="sort-btn" data-column="creationAt" data-order="desc">
+                                <i class="fas fa-sort"></i>
+                            </button>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="products-body">
+                    <!-- Dữ liệu sẽ được thêm vào đây bằng JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-controls">
+            <div class="pagination-info">
+                Hiển thị <span id="page-start">0</span> - <span id="page-end">0</span> của <span id="total-items">0</span> sản phẩm
+            </div>
+            <div class="pagination-buttons">
+                <button id="first-page" class="btn-pagination" disabled>
+                    <i class="fas fa-angle-double-left"></i>
+                </button>
+                <button id="prev-page" class="btn-pagination" disabled>
+                    <i class="fas fa-angle-left"></i>
+                </button>
+                <div class="page-numbers" id="page-numbers">
+                    <!-- Số trang sẽ được thêm ở đây -->
+                </div>
+                <button id="next-page" class="btn-pagination" disabled>
+                    <i class="fas fa-angle-right"></i>
+                </button>
+                <button id="last-page" class="btn-pagination" disabled>
+                    <i class="fas fa-angle-double-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Đang tải dữ liệu...</p>
+        </div>
+
+       
+        
+        <!-- Tooltip cho mô tả -->
+        <div id="description-tooltip" class="description-tooltip"></div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
